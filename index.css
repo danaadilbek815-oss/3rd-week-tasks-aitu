@@ -1,0 +1,168 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+  color: #0a66c2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 95%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+.site-nav {
+  background: #111;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.site-nav a {
+  color: #fff;
+  font-size: 14px;
+}
+
+
+.landingpagepic {
+  width: 2000px;
+}
+
+header {
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.logo {
+  width: 150px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  padding: 6px 8px;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .nav,
+  .nav-links {
+    flex-wrap: wrap;
+  }
+}
+
+
+.cards-wrap {
+  margin: 28px 0;
+}
+
+.cards {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.card img {
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0;
+  color: #555;
+  line-height: 1.4;
+}
+
+.card .actions {
+  margin-top: auto;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #0a66c2;
+  background: #0a66c2;
+  color: #fff;
+  font-size: 14px;
+  transition: filter 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(0.92);
+}
+
+.section-title {
+  margin: 22px 0 10px;
+  font-size: 60px;
+  align-items: center;
+  color: #3ad9f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.note {
+  color: #666;
+  font-size: 14px;
+}

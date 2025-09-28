@@ -1,0 +1,128 @@
+/* Base */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f7f7f7; }
+a { color: #0a66c2; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.container { width: 95%; max-width: 1100px; margin: 0 auto; }
+
+h1 { margin: 0 0 8px; font-size: 36px; }
+h2 { margin: 18px 0 10px; font-size: 22px; }
+.lead { color: #444; max-width: 820px; }
+.note { color: #666; font-size: 14px; margin: 0 0 12px; }
+
+/* Top Navigation */
+.topbar { background: #111; position: sticky; top: 0; z-index: 10; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+.logo { color: #fff; font-weight: 700; letter-spacing: 1px; font-size: 18px; }
+.menu { list-style: none; display: flex; gap: 14px; margin: 0; padding: 0; }
+.menu a { color: #fff; padding: 6px 10px; border-radius: 6px; }
+.menu a:hover { background: #2a2a2a; }
+.menu .ticket { background: #0a66c2; }
+.menu .ticket:hover { filter: brightness(0.92); }
+
+/* Hero: public URL background (Louvre at night) */
+.hero {
+  background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20du%20Louvre%20at%20night%2C%2018%20September%202010%20%28cropped%29.jpg")
+             center/cover no-repeat;
+  color: #fff;
+  border-bottom: 1px solid #ddd;
+}
+.hero-inner { padding: 60px 0; }
+.hero .lead { color: #f0f0f0; }
+
+/* Page Layout with Grid Areas */
+.layout {
+  display: grid;                      /* grid container */
+  grid-template-columns: 220px 1fr;   /* sidebar left, main right */
+  grid-template-rows: auto 1fr auto;  /* header, middle, footer */
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";                  /* footer spans across bottom */
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }
+
+.box {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+/* stack on small screens */
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+}
+
+/* Gallery (3 columns desktop) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* square tiles = equal rows */
+.g-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+}
+.g-item img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* Hover caption overlay */
+.g-item figcaption {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.55); color: #fff;
+  font-size: 14px; opacity: 0; transition: opacity 0.2s ease;
+  text-align: center; padding: 6px;
+}
+.g-item:hover figcaption { opacity: 1; }
+
+/* Responsive gallery */
+@media (max-width: 840px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .gallery { grid-template-columns: 1fr; } }
+
+/* Footer */
+.site-footer { background: #111; color: #fff; margin-top: 30px; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+}
+.footer-grid h4 { margin: 0 0 8px; }
+.foot-list { margin: 0; padding-left: 18px; color: #ddd; }
+.copy {
+  text-align: center; font-size: 12px; color: #bbb;
+  padding: 10px 0 16px; border-top: 1px solid #222;
+}
+
+/* Footer responsive */
+@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+
+
+.site-nav { background:#111; padding:10px; display:flex; gap:10px; }
+.site-nav a { color:#fff; font-size:14px; }
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
